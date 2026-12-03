@@ -52,3 +52,7 @@ date,evenement,siret,nom,commune,code_commune,naf_libelle,section,tranche_libell
 2026-12-01,Nouvel établissement,13352583200019,THE RIVER SPECTACLE,Bavent,14046,Arts du spectacle vivant,R,Non renseigné,Association,
 2026-12-01,Nouvel établissement,13355219000018,FORGET INDIVISION,Houlgate,14338,Location de logements,L,Non renseigné,Autre structure privée,
 2026-12-01,Établissement sorti,44973458100019,SCI JULNI,Ranville,14530,Location de logements,L,Non renseigné,Société civile (hors SCI),
+2026-12-03,Nouvel établissement,42231184500024,ECURIE HOLGAFI,Bavent,14046,Élevage de chevaux et d'autres équidés,A,Non renseigné,Société civile (hors SCI),
+2026-12-03,Établissement sorti,39994753000016,GJ,Dives-sur-Mer,14225,Location de terrains et d'autres biens immobiliers,L,Non renseigné,Société civile immobilière (SCI),
+2026-12-03,Établissement sorti,42231184500016,ECURIE HOLGAFI,Bavent,14046,Élevage de chevaux et d'autres équidés,A,Non renseigné,Société civile (hors SCI),
+2026-12-03,Établissement sorti,90143538800011,POMME MOUETTE & COLIBRI,Cabourg,14117,Commerce de détail de livres en magasin spécialisé,G,1 ou 2 salariés,Société commerciale,
