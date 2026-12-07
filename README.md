@@ -15,12 +15,13 @@ collecte.py ─► API SIRENE + IGN + Annuaire         index.html ─► lit dat
 
 | Fichier | Rôle |
 |---|---|
-| `index.html`, `css/`, `js/` | La page. Un fichier par onglet dans `js/` : `nouveautes.js` (Quoi de neuf), `synthese.js`, `communes.js`, `annuaire.js` (avec `pictos.js` pour les pictogrammes et `panneau.js` pour la fiche latérale), `vie.js`, `qualite.js` ; `secteurs.js`, `dynamique.js`, `themes/` (commerces, tourisme, emploi) ; `entreprise.js` (fiche entreprise et recherche de l'en-tête) ; `fiches.js`, `fiches-outils.js` et `cartes.js` (onglet Fiches PDF, avec `css/fiches.css`) ; `commun.js` (données et outils), `stats.js`, `emploi.js`, `blocs.js` et `graphes.js` (chiffres et graphiques), `app.js` (navigation) |
+| `index.html`, `css/`, `js/` | La page. Un fichier par onglet dans `js/` : `nouveautes.js` (Quoi de neuf), `synthese.js`, `communes.js`, `annuaire.js` (avec `pictos.js` pour les pictogrammes et `panneau.js` pour la fiche latérale), `vie.js`, `qualite.js` ; `secteurs.js`, `dynamique.js`, `themes/` (commerces, tourisme, emploi, agriculture) ; `entreprise.js` (fiche entreprise et recherche de l'en-tête) ; `fiches.js`, `fiches-outils.js` et `cartes.js` (onglet Fiches PDF, avec `css/fiches.css`) ; `commun.js` (données et outils), `stats.js`, `emploi.js`, `agri.js`, `blocs.js` et `graphes.js` (chiffres et graphiques), `app.js` (navigation) |
 | `collecte.py`, `referentiels.py` | La collecte quotidienne (API SIRENE, journal) |
 | `statistiques.py` | Les comptages du tableau de bord (`data/stats.json`) |
 | `urssaf.py` | L'emploi salarié privé par commune et par activité (`data/emploi_urssaf.json`) |
 | `tourisme.py` | Les hébergements touristiques classés (`data/tourisme.json`) |
 | `france_travail.py` | Les offres d'emploi en cours (`data/offres.json`) et l'enquête Besoins en main-d'œuvre (`data/bmo.json`) |
+| `agriculture.py` | Le recensement agricole 2020 (Agreste), l'agriculture biologique (Agence Bio) et les cultures déclarées à la PAC (RPG de l'IGN) (`data/agriculture.json`) |
 | `la_bonne_boite.py` | Les indices de potentiel d'embauche par SIRET (`data/la_bonne_boite.json`) |
 | `localisation.py` | Le choix de la position de chaque établissement (voir plus bas) |
 | `bodacc.py` | Les annonces du BODACC du territoire (onglet *Vie des entreprises*) |
@@ -62,7 +63,7 @@ changé. La correspondance entre pages et contextes est dans `js/app.js` (`GROUP
 - **Dynamique** : créations et fermetures par an et par secteur, taux de création, âge des
   établissements ; puis les annonces BODACC et les mouvements de l'annuaire (ancien onglet
   *Vie des entreprises*).
-- **Thèmes** : trois pages.
+- **Thèmes** : quatre pages.
   - *Commerces et services* : pour une vingtaine de commerces et services de proximité, les communes
     qui en ont, celles qui n'en ont pas et la commune la plus proche qui en dispose. La liste des
     catégories et de leurs codes NAF est dans `referentiels.py` (`PROXIMITE`) : on peut en ajouter,
@@ -72,6 +73,11 @@ changé. La correspondance entre pages et contextes est dans `js/app.js` (`GROUP
   - *Tourisme* : hébergements classés (Atout France), hébergements déclarés (SIRENE) et emploi
     touristique (Urssaf).
   - *Emploi et recrutement* : potentiels d'embauche (La Bonne Boîte), offres en cours (France Travail) et métiers recherchés (enquête BMO).
+  - *Agriculture* : exploitations, surface agricole utilisée (SAU), taille moyenne et production brute standard,
+    spécialisation des communes, cheptels et âge des chefs d'exploitation (recensement agricole 2020 d'Agreste) ;
+    exploitations et surfaces bio depuis 2008 (Agence Bio) ; assolement déclaré à la PAC (RPG de l'IGN) ;
+    établissements agricoles SIRENE par taille et par activité. Un encart reprend l'essentiel sur chaque fiche
+    commune. Le recensement n'est retéléchargé que tous les 180 jours, le bio et le RPG tous les 30 jours.
 - **Annuaire** : carte, filtres et liste des établissements. Trois représentations au choix (volet,
   *Représentation*) :
   - *Pictogrammes par activité* (par défaut) : à partir du zoom 15, chaque établissement est un hexagone

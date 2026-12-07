@@ -5,6 +5,7 @@ import {pct, signe} from "./graphes.js";
 import {aEmploi, emploiDe} from "./emploi.js";
 import {encartProximite} from "./themes/commerces.js";
 import {encartTourisme} from "./themes/tourisme.js";
+import {encartAgriculture} from "./themes/agriculture.js";
 import {avertissement, chiffresCles, blocSecteurs, blocFlux, blocFamilles, blocAges, tableEmployeurs, tableAnnonces, pied} from "./blocs.js";
 
 let tri = {col:"n", sens:-1}, sansImmobilier = false;
@@ -118,5 +119,6 @@ export function corpsFicheCommune(code, {apresChiffres = ""} = {}){
       <p class="no-print" style="margin:10px 0 0"><a class="lien" data-annuaire-commune="${esc(nom)}">Voir tous les établissements de ${esc(nom)} dans l'annuaire →</a></p></div>
     ${encartProximite(code)}
     ${encartTourisme(code)}
+    ${encartAgriculture(code)}
     <div class="bloc"><h3>Dernières annonces légales (BODACC)</h3>${tableAnnonces(code, 8)}</div>`;
 }

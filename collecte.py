@@ -16,6 +16,7 @@ ou à la main :  INSEE_API_KEY=xxxx python collecte.py
      entrepreneurs individuels compris, créations et fermetures par année.
   7. Emploi salarié privé par commune et par activité (open data de l'Urssaf, voir urssaf.py).
   8. Écriture des fichiers dans data/ (le robot GitHub les enregistre ensuite dans le dépôt).
+  9. Agriculture : recensement agricole 2020 (Agreste), Agence Bio et RPG de l'IGN (voir agriculture.py).
 
 Sécurité : si la collecte renvoie beaucoup moins d'établissements que la veille
 (panne partielle de l'API), le script s'arrête sans rien écraser.
@@ -37,6 +38,7 @@ from bodacc import collecter_bodacc
 from localisation import localiser
 from urssaf import collecter_urssaf
 from tourisme import collecter_tourisme
+from agriculture import collecter_agriculture
 from france_travail import collecter_bmo, collecter_offres
 from la_bonne_boite import collecter_bonne_boite
 from marche_travail import collecter_marche_travail
@@ -380,6 +382,13 @@ def main():
         except Exception as e:
             log(f"   ⚠ {cle} non mis à jour aujourd'hui ({type(e).__name__} : {e}), fichier précédent conservé")
 
+    log("9. Agriculture (Agreste, Agence Bio, RPG)")
+    try:
+        agriculture = collecter_agriculture(gj, DATA, log)
+    except Exception as e:
+        log(f"   ⚠ agriculture non mise à jour aujourd'hui ({type(e).__name__} : {e}), fichier précédent conservé")
+        agriculture = ancien_meta.get("agriculture", {})
+
     meta = {
         "date_maj": maintenant.isoformat(timespec="minutes"), "epci": EPCI, "nb_communes": len(communes),
         "nb_etablissements": int(len(df)), "nb_entrepreneurs_individuels_exclus": int(exclus_ei),
@@ -387,6 +396,7 @@ def main():
         "precision": {(k or "Non localisé"): int(v) for k, v in df["precision"].value_counts().items()},
         "duree_secondes": round(time.time() - debut), "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
         "bodacc": bodacc, "urssaf": urssaf, "tourisme": tourisme, "france_travail": emploi,
+        "agriculture": agriculture,
     }
     with open(DATA / "meta.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)

@@ -187,6 +187,28 @@ PROXIMITE = [
 ]
 
 # ---------------------------------------------------------------------------
+# Agriculture (module agriculture.py et thème Agriculture)
+# ---------------------------------------------------------------------------
+# Spécialisation communale du recensement agricole 2020 (OTEX en 12 postes), codes et libellés de Cartostat (Agreste).
+# L'OTEX d'une commune est celle de la production qui fournit au moins les deux tiers de sa production brute standard.
+OTEX12 = {
+    "1516": "Grandes cultures", "2829": "Maraîchage, horticulture", "3500": "Viticulture", "3900": "Fruits",
+    "4500": "Bovin lait", "4600": "Bovin viande", "4700": "Bovin mixte", "4800": "Ovins, caprins et autres herbivores",
+    "5074": "Porcins, volailles", "6184": "Polyculture, polyélevage", "9000": "Exploitations non classées",
+    "0000": "Sans exploitation",
+}
+
+# Familles de cultures du registre parcellaire graphique : (libellé, codes de groupe de culture du RPG).
+# La dernière famille reçoit aussi les groupes inconnus.
+RPG_FAMILLES = [
+    ("Blé tendre", [1]), ("Orge", [3]), ("Maïs grain et ensilage", [2]), ("Autres céréales", [4, 14]),
+    ("Colza", [5]), ("Autres oléagineux", [6, 7]), ("Protéagineux et légumineuses", [8, 15]),
+    ("Lin et plantes à fibres", [9]), ("Prairies temporaires et fourrages", [16, 19]),
+    ("Prairies permanentes", [17, 18]), ("Vergers, vignes et cultures pérennes", [20, 21, 22, 23]),
+    ("Légumes, fleurs, cultures industrielles", [24, 25, 26]), ("Gel et divers", [11, 28]),
+]
+
+# ---------------------------------------------------------------------------
 # Couleurs par section (carte et légende)
 # ---------------------------------------------------------------------------
 COULEURS = {

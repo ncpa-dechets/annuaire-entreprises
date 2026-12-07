@@ -38,6 +38,16 @@ export function qualite(){
       <li><b>Tourisme</b> : hébergements classés en étoiles du registre d'Atout France (les hébergements non classés et les locations
         entre particuliers n'y figurent pas) ; l'emploi touristique regroupe l'hébergement, la restauration, les agences de voyage et
         les loisirs, au 31 décembre, donc hors pic de l'été.</li>
+      <li><b>Agriculture</b> : le <b>recensement agricole 2020</b> d'Agreste rattache toute une exploitation (surfaces, animaux,
+        emploi) à la commune de son siège, même si elle cultive ailleurs. Pour protéger les exploitants, les valeurs qui concernent
+        trop peu d'exploitations sont masquées (secret statistique, « s ») : les totaux du territoire sont alors des minimums. La
+        <b>spécialisation</b> (OTEX) d'une commune est la production qui fournit au moins les deux tiers de sa production brute
+        standard (PBS, potentiel de production en euros). Le nombre d'exploitations de 2010 est déduit de la SAU et de la SAU
+        moyenne de 2010. L'<b>Agence Bio</b> compte les exploitations certifiées bio ou en conversion à la commune de leur site,
+        chaque année. Le <b>registre parcellaire graphique</b> (IGN) décrit les parcelles déclarées à la PAC l'année indiquée,
+        rattachées à la commune où elles se trouvent ; les exploitations qui ne demandent pas d'aides n'y figurent pas.
+        Enfin, un établissement agricole SIRENE n'est pas une exploitation : sociétés civiles, prestataires de travaux et
+        holdings y figurent aussi.</li>
       <li><b>Offres d'emploi</b> : offres diffusées par France Travail dont le lieu de travail est une commune du territoire.
         <b>Besoins en main-d'œuvre</b> : enquête annuelle de France Travail auprès des employeurs, publiée par bassin d'emploi.</li>
       <li><b>Habitants</b> : population municipale de l'Insee.</li>

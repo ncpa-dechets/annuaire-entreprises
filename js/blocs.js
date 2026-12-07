@@ -105,6 +105,6 @@ export function tableEtablissements(groupes, {commune = false} = {}){
 
 export function pied(){
   return `<p class="source pied">Sources : Insee, répertoire SIRENE (établissements actifs${complet() ? ", entrepreneurs individuels compris dans les comptages" : ""}) ;
-    BODACC (annonces légales) ; Urssaf (emploi salarié privé) ; populations municipales Insee. Données du ${dateLongue(meta.date_maj)}.
+    BODACC (annonces légales) ; Urssaf (emploi salarié privé) ; Agreste, Agence Bio et IGN (agriculture) ; populations municipales Insee. Données du ${dateLongue(meta.date_maj)}.
     Les effectifs sont des tranches déclarées à l'Insee : des ordres de grandeur.</p>`;
 }
