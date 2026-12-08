@@ -1,29 +1,29 @@
 {
- "date_maj": "2026-12-07T16:11+01:00",
+ "date_maj": "2026-12-08T16:30+01:00",
  "epci": "200065563",
  "nb_communes": 38,
- "nb_etablissements": 5017,
- "nb_entrepreneurs_individuels_exclus": 11269,
+ "nb_etablissements": 5016,
+ "nb_entrepreneurs_individuels_exclus": 11271,
  "localisation": {
   "SIRENE": 3166,
-  "Géocodage IGN": 890,
-  "Annuaire des entreprises": 626,
+  "Géocodage IGN": 888,
+  "Annuaire des entreprises": 627,
   "Non localisé": 335
  },
  "precision": {
   "Numéro": 3304,
-  "Rue ou lieu-dit": 770,
-  "Lieu nommé": 608,
+  "Rue ou lieu-dit": 771,
+  "Lieu nommé": 606,
   "Non localisé": 335
  },
- "duree_secondes": 194,
+ "duree_secondes": 255,
  "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
  "bodacc": {
-  "date_max": "2026-11-30",
-  "nb_annonces": 1172,
+  "date_max": "2026-12-08",
+  "nb_annonces": 1177,
   "par_evenement": {
-   "Création": 486,
-   "Radiation": 390,
+   "Création": 490,
+   "Radiation": 391,
    "Immatriculation": 67,
    "Clôture de procédure": 51,
    "Vente de fonds": 50,
@@ -52,8 +52,8 @@
    ]
   },
   "bonne_boite": {
-   "date": "2026-12-05",
-   "interroges": 5017,
+   "date": "2026-12-08",
+   "interroges": 5016,
    "renseignes": 153,
    "fort_potentiel": 62
   },
@@ -61,5 +61,11 @@
    "date": "2026-12-03",
    "etape": "decouverte"
   }
+ },
+ "agriculture": {
+  "exploitations_2020": 237,
+  "bio_annee": 2025,
+  "exploitations_bio": 42,
+  "rpg_millesime": 2025
  }
 }
