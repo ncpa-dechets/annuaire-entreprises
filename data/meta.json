@@ -1,29 +1,29 @@
 {
- "date_maj": "2026-12-10T20:37+01:00",
+ "date_maj": "2026-12-11T21:50+01:00",
  "epci": "200065563",
  "nb_communes": 38,
- "nb_etablissements": 5010,
- "nb_entrepreneurs_individuels_exclus": 11278,
+ "nb_etablissements": 5014,
+ "nb_entrepreneurs_individuels_exclus": 11282,
  "localisation": {
-  "SIRENE": 3163,
+  "SIRENE": 3167,
   "Géocodage IGN": 887,
   "Annuaire des entreprises": 626,
   "Non localisé": 334
  },
  "precision": {
-  "Numéro": 3301,
+  "Numéro": 3305,
   "Rue ou lieu-dit": 770,
   "Lieu nommé": 605,
   "Non localisé": 334
  },
- "duree_secondes": 252,
+ "duree_secondes": 243,
  "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
  "bodacc": {
   "date_max": "2026-12-08",
-  "nb_annonces": 1177,
+  "nb_annonces": 1174,
   "par_evenement": {
-   "Création": 490,
-   "Radiation": 391,
+   "Création": 489,
+   "Radiation": 389,
    "Immatriculation": 67,
    "Clôture de procédure": 51,
    "Vente de fonds": 50,
@@ -52,15 +52,14 @@
    ]
   },
   "bonne_boite": {
-   "date": "2026-12-10",
-   "interroges": 5010,
+   "date": "2026-12-11",
+   "interroges": 5014,
    "renseignes": 153,
    "fort_potentiel": 62
   },
   "marche_travail": {
    "date": "2026-12-10",
-   "etape": "decouverte",
-   "erreurs": 0
+   "etape": "decouverte"
   }
  },
  "agriculture": {
