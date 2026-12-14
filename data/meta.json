@@ -1,9 +1,9 @@
 {
- "date_maj": "2026-12-13T20:03+01:00",
+ "date_maj": "2026-12-14T21:47+01:00",
  "epci": "200065563",
  "nb_communes": 38,
  "nb_etablissements": 5015,
- "nb_entrepreneurs_individuels_exclus": 11284,
+ "nb_entrepreneurs_individuels_exclus": 11285,
  "localisation": {
   "SIRENE": 3168,
   "Géocodage IGN": 887,
@@ -16,14 +16,14 @@
   "Lieu nommé": 605,
   "Non localisé": 334
  },
- "duree_secondes": 189,
+ "duree_secondes": 185,
  "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
  "bodacc": {
   "date_max": "2026-12-13",
-  "nb_annonces": 1186,
+  "nb_annonces": 1185,
   "par_evenement": {
    "Création": 489,
-   "Radiation": 401,
+   "Radiation": 400,
    "Immatriculation": 67,
    "Clôture de procédure": 51,
    "Vente de fonds": 50,
