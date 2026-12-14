@@ -40,6 +40,9 @@ Le menu a deux niveaux. En haut à droite, trois contextes, chacun avec ses page
 | **Vie économique** | Quoi de neuf · Dynamique |
 | **Explorer** | Annuaire · Thèmes · Fiches PDF |
 
+À l'arrivée, un **guide de visite** présente les trois volets et leurs pages (`js/guide.js`, contenu dans
+`index.html`, `<dialog id="guide">`). Il s'affiche à chaque visite, sauf si la case « Ne plus afficher ce guide »
+a été cochée (choix gardé dans le navigateur) ; le bouton boussole de l'en-tête le rouvre.
 Le bouton rond **?** ouvre *Méthode et qualité*, depuis n'importe quelle page. L'en-tête affiche aussi en
 permanence la date des données Insee. Les adresses des pages (`#/synthese`, `#/communes/14117`…) n'ont pas
 changé. La correspondance entre pages et contextes est dans `js/app.js` (`GROUPES`).

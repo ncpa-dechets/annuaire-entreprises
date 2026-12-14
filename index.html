@@ -42,6 +42,9 @@
   </nav>
   <div class="actions">
   <button id="btn-filtres" aria-controls="volet" aria-expanded="false">Filtres</button>
+  <button id="btn-guide" type="button" aria-label="Guide de visite" title="Guide de visite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>
+  </button>
   <a id="btn-aide" href="#/methode" aria-label="Méthode et qualité des données" title="Méthode et qualité des données">?</a>
   <button id="btn-theme" type="button" aria-label="Passer au thème sombre" title="Passer au thème sombre">
     <svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -334,6 +337,62 @@
 
 <div id="chargement">Chargement des données…</div>
 <div id="toast" role="status" hidden></div>
+
+<!-- ===================== GUIDE DE VISITE (affiché à l'arrivée, js/guide.js) ===================== -->
+<dialog id="guide" aria-labelledby="gd-titre">
+  <div class="gd-tete">
+    <p class="gd-sur">Guide de visite</p>
+    <h2 id="gd-titre">Bienvenue sur les Entreprises du territoire</h2>
+    <p class="gd-intro">Le tissu économique des 38 communes de Normandie-Cabourg-Pays d'Auge, d'après le répertoire SIRENE de l'Insee
+      et les annonces légales du BODACC, mis à jour chaque nuit. Le site est organisé en trois volets, accessibles en haut à droite.</p>
+    <button type="button" class="gd-fermer" data-gd-fermer aria-label="Fermer le guide">×</button>
+  </div>
+  <div class="gd-corps">
+    <div class="gd-groupes">
+      <section class="gd-groupe" data-g="territoire">
+        <h3>Territoire</h3><p>Le portrait économique de NCPA</p>
+        <ul>
+          <li><a href="#/synthese"><span class="gd-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span>
+            <b>Synthèse</b><span>Chiffres clés, secteurs, créations et fermetures, principaux employeurs.</span></a></li>
+          <li><a href="#/communes"><span class="gd-ico"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <b>Communes</b><span>Les 38 communes comparées ; un clic ouvre la fiche de chacune.</span></a></li>
+          <li><a href="#/secteurs"><span class="gd-ico"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>
+            <b>Secteurs</b><span>L'emploi salarié privé depuis 2006, secteur par secteur.</span></a></li>
+        </ul>
+      </section>
+      <section class="gd-groupe" data-g="vie">
+        <h3>Vie économique</h3><p>Ce qui bouge, jour après jour</p>
+        <ul>
+          <li><a href="#/nouveautes"><span class="gd-ico"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <b>Quoi de neuf</b><span>Difficultés, reprises, créations et départs des 7 à 90 derniers jours.</span></a></li>
+          <li><a href="#/dynamique"><span class="gd-ico"><svg viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+            <b>Dynamique</b><span>Créations et fermetures par an, annonces BODACC et mouvements de l'annuaire.</span></a></li>
+        </ul>
+      </section>
+      <section class="gd-groupe" data-g="explorer">
+        <h3>Explorer</h3><p>Chercher, filtrer, imprimer</p>
+        <ul>
+          <li><a href="#/annuaire"><span class="gd-ico"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span>
+            <b>Annuaire</b><span>Carte et liste des établissements, filtres par commune et activité, export Excel.</span></a></li>
+          <li><a href="#/themes"><span class="gd-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+            <b>Thèmes</b><span>Commerces de proximité, tourisme, emploi et recrutement, agriculture.</span></a></li>
+          <li><a href="#/fiches"><span class="gd-ico"><svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+            <b>Fiches PDF</b><span>Fiches du territoire, d'une commune ou d'entreprises, prêtes à imprimer.</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="gd-astuces">
+      <p><b>Rechercher une entreprise.</b> Le champ en haut de page trouve une entreprise par son nom, son SIREN ou son SIRET et ouvre sa fiche.</p>
+      <p><b>Des données du jour.</b> SIRENE et BODACC sont relus chaque nuit ; la date des données figure dans l'en-tête.</p>
+      <p><b>D'où viennent les chiffres ?</b> Le bouton rond <b>?</b> ouvre la méthode, les sources et leurs limites.</p>
+    </div>
+  </div>
+  <div class="gd-pied">
+    <a class="gd-go" href="#/nouveautes" autofocus>Commencer par Quoi de neuf</a>
+    <button type="button" class="gd-libre" data-gd-fermer>Explorer librement</button>
+    <label class="gd-case"><input type="checkbox" id="gd-masquer"> Ne plus afficher ce guide à l'arrivée</label>
+  </div>
+</dialog>
 
 <script type="module" src="js/app.js"></script>
 </body>
