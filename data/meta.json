@@ -1,30 +1,30 @@
 {
- "date_maj": "2026-12-14T21:47+01:00",
+ "date_maj": "2026-12-16T01:20+01:00",
  "epci": "200065563",
  "nb_communes": 38,
- "nb_etablissements": 5015,
- "nb_entrepreneurs_individuels_exclus": 11285,
+ "nb_etablissements": 5016,
+ "nb_entrepreneurs_individuels_exclus": 11289,
  "localisation": {
-  "SIRENE": 3168,
-  "Géocodage IGN": 887,
+  "SIRENE": 3170,
+  "Géocodage IGN": 886,
   "Annuaire des entreprises": 626,
   "Non localisé": 334
  },
  "precision": {
-  "Numéro": 3306,
+  "Numéro": 3308,
   "Rue ou lieu-dit": 770,
-  "Lieu nommé": 605,
+  "Lieu nommé": 604,
   "Non localisé": 334
  },
- "duree_secondes": 185,
+ "duree_secondes": 243,
  "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
  "bodacc": {
-  "date_max": "2026-12-13",
-  "nb_annonces": 1185,
+  "date_max": "2026-12-15",
+  "nb_annonces": 1200,
   "par_evenement": {
-   "Création": 489,
-   "Radiation": 400,
-   "Immatriculation": 67,
+   "Création": 499,
+   "Radiation": 404,
+   "Immatriculation": 68,
    "Clôture de procédure": 51,
    "Vente de fonds": 50,
    "Suivi de procédure": 49,
@@ -52,8 +52,8 @@
    ]
   },
   "bonne_boite": {
-   "date": "2026-12-12",
-   "interroges": 5015,
+   "date": "2026-12-16",
+   "interroges": 5016,
    "renseignes": 153,
    "fort_potentiel": 62
   },
