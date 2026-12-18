@@ -1,34 +1,34 @@
 {
- "date_maj": "2026-12-17T11:58+01:00",
+ "date_maj": "2026-12-18T11:33+01:00",
  "epci": "200065563",
  "nb_communes": 38,
- "nb_etablissements": 5019,
- "nb_entrepreneurs_individuels_exclus": 11297,
+ "nb_etablissements": 5017,
+ "nb_entrepreneurs_individuels_exclus": 11298,
  "localisation": {
-  "SIRENE": 3172,
+  "SIRENE": 3170,
   "Géocodage IGN": 887,
   "Annuaire des entreprises": 626,
   "Non localisé": 334
  },
  "precision": {
-  "Numéro": 3311,
+  "Numéro": 3309,
   "Rue ou lieu-dit": 770,
   "Lieu nommé": 604,
   "Non localisé": 334
  },
- "duree_secondes": 268,
+ "duree_secondes": 246,
  "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
  "bodacc": {
-  "date_max": "2026-12-17",
-  "nb_annonces": 1201,
+  "date_max": "2026-12-18",
+  "nb_annonces": 1198,
   "par_evenement": {
-   "Création": 499,
-   "Radiation": 404,
+   "Création": 497,
+   "Radiation": 403,
    "Immatriculation": 68,
-   "Clôture de procédure": 51,
-   "Suivi de procédure": 50,
+   "Clôture de procédure": 53,
    "Vente de fonds": 50,
-   "Liquidation judiciaire": 43,
+   "Suivi de procédure": 49,
+   "Liquidation judiciaire": 42,
    "Ouverture de sauvegarde ou de redressement": 25,
    "Plan de redressement ou de sauvegarde": 11
   }
@@ -41,7 +41,7 @@
  },
  "tourisme": {
   "hebergements": 49,
-  "capacite": 15267
+  "capacite": 15173
  },
  "france_travail": {
   "bmo": {
@@ -52,15 +52,14 @@
    ]
   },
   "bonne_boite": {
-   "date": "2026-12-17",
-   "interroges": 5019,
+   "date": "2026-12-18",
+   "interroges": 5017,
    "renseignes": 153,
    "fort_potentiel": 62
   },
   "marche_travail": {
    "date": "2026-12-17",
-   "etape": "decouverte",
-   "erreurs": 0
+   "etape": "decouverte"
   }
  },
  "agriculture": {
