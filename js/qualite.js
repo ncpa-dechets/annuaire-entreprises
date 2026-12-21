@@ -21,6 +21,9 @@ export function qualite(){
       <li><b>Synthèse et Communes</b> comptent tous les établissements actifs du répertoire SIRENE, SCI et structures publiques comprises.
         Les <b>entrepreneurs individuels</b> (artisans, commerçants en nom propre, professions libérales, loueurs en meublé…) n'y figurent
         que dans les comptages : ils sont ${nb(meta.nb_entrepreneurs_individuels_exclus || 0)} et restent absents de l'annuaire nominatif.</li>
+      ${meta.nb_naf_2025_reconvertis ? `<li><b>Codes d'activité</b> : depuis janvier 2027, SIRENE utilise la NAF 2025. Pour garder des séries comparables,
+        ce site ramène chaque code à l'ancienne nomenclature (NAF rév. 2). Le code affiché n'est donc pas le code APE officiel en vigueur,
+        et la correspondance est parfois approximative.</li>` : ""}
       <li><b>Créations et fermetures</b> : dates de création et de fermeture des établissements dans SIRENE. Un déménagement, même dans la
         même commune, compte pour une fermeture et une création.</li>
       <li><b>Salariés du privé</b> (Urssaf) : effectifs au 31 décembre des établissements employeurs du secteur privé, par commune et

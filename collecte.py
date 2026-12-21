@@ -19,7 +19,8 @@ ou à la main :  INSEE_API_KEY=xxxx python collecte.py
   9. Agriculture : recensement agricole 2020 (Agreste), Agence Bio et RPG de l'IGN (voir agriculture.py).
 
 Sécurité : si la collecte renvoie beaucoup moins d'établissements que la veille
-(panne partielle de l'API), le script s'arrête sans rien écraser.
+(panne partielle de l'API), ou si trop d'activités ne sont plus reconnues (changement de
+nomenclature), le script s'arrête sans rien écraser.
 """
 import io
 import json
@@ -34,6 +35,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import requests
 
+import naf2025
 from bodacc import collecter_bodacc
 from localisation import localiser
 from urssaf import collecter_urssaf
@@ -51,6 +53,7 @@ API_SIRENE = "https://api.insee.fr/api-sirene/3.11/siret"
 API_GEO = "https://geo.api.gouv.fr/communes"
 URL_NAF = "https://www.insee.fr/fr/statistiques/fichier/2120875/naf2008_liste_n5.xls"
 SEUIL_BAISSE = 0.80        # arrêt si moins de 80 % des établissements de la veille
+SEUIL_NON_CLASSES = 0.02   # arrêt si plus de 2 % d'établissements actifs sans activité reconnue (0 % en temps normal)
 JOURNAL_JOURS = 730        # historique conservé dans le journal (2 ans)
 
 COLONNES = ["siret", "siren", "nom", "raison_sociale", "enseigne", "adresse", "complement_adresse",
@@ -187,8 +190,9 @@ def adresse_lisible(a):
     return " ".join(filter(None, [num, tv, voie])).strip()
 
 
-def transformer(e, naf_lib, noms_communes=None):
-    """Renvoie un dict prêt pour le CSV, ou None si l'établissement est à exclure."""
+def transformer(e, naf_lib, noms_communes=None, connus=None):
+    """Renvoie un dict prêt pour le CSV, ou None si l'établissement est à exclure.
+    connus : {siret: code NAF rév. 2 publié la veille} (voir naf2025.py)."""
     ul = e.get("uniteLegale") or {}
     p = periode_courante(e)
     if p.get("etatAdministratifEtablissement") != "A":
@@ -204,14 +208,13 @@ def transformer(e, naf_lib, noms_communes=None):
     enseigne = _v(p.get("enseigne1Etablissement")) or _v(p.get("denominationUsuelleEtablissement"))
     nom = enseigne or _v(ul.get("denominationUsuelle1UniteLegale")) or raison or "(sans nom)"
 
-    naf = _v(p.get("activitePrincipaleEtablissement"))
-    nomenc = _v(p.get("nomenclatureActivitePrincipaleEtablissement"))
+    naf, nomenc = naf2025.activite(p, e.get("periodesEtablissement") or [], (connus or {}).get(_v(e.get("siret")), ""))
     if naf and nomenc == "NAFRev2":
         div = naf[:2]
         sec = section_de_division(div)
         lib = naf_lib.get(naf) or DIVISIONS.get(div, "")
     else:
-        div, sec, lib = "", "Z", (f"Code {naf} (ancienne nomenclature {nomenc})" if naf else "")
+        div, sec, lib = "", "Z", (f"Code {naf} (nomenclature {nomenc})" if naf else "")
 
     tranche = _v(e.get("trancheEffectifsEtablissement")) or "NN"
     t_lib, t_min, t_max = TRANCHES.get(tranche, TRANCHES["NN"])
@@ -286,6 +289,17 @@ def mettre_a_jour_journal(ancien, nouveau, jour):
     return journal
 
 
+def controler_activites(df, resumes):
+    """Message d'erreur si trop d'établissements actifs n'ont pas d'activité reconnue, sinon chaîne vide.
+    Le nombre d'établissements ne révèle pas ce cas : changement de nomenclature, champ renommé par l'Insee…"""
+    actifs = [r["section"] for r in resumes if r["actif"]]
+    for nom, sections in (("annuaire", list(df["section"])), ("statistiques", actifs)):
+        n = sections.count("Z")
+        if n > SEUIL_NON_CLASSES * len(sections):
+            return f"{n} établissements sur {len(sections)} sans activité reconnue ({nom})"
+    return ""
+
+
 # ---------------------------------------------------------------------------
 # Programme principal
 # ---------------------------------------------------------------------------
@@ -304,24 +318,32 @@ def main():
 
     log("2. Établissements actifs (API SIRENE)")
     naf_lib = libelles_naf()
+    fichier = DATA / "etablissements.csv"
+    ancien = pd.read_csv(fichier, dtype=str, keep_default_na=False) if fichier.exists() else None
+    connus = {} if ancien is None else {s: n for s, n, nom in zip(ancien["siret"], ancien["naf"], ancien["nomenclature_naf"])
+                                        if nom == naf2025.REV2}
     api = Sirene(cle)
-    brut, exclus_ei, resumes = [], 0, []
+    brut, exclus_ei, resumes, codes_2025 = [], 0, [], 0
     for code, nom in communes:
         lot = api.etablissements_actifs(code)
-        retenus = [t for t in (transformer(e, naf_lib, dict(communes)) for e in lot) if t]
+        retenus = [t for t in (transformer(e, naf_lib, dict(communes), connus) for e in lot) if t]
         exclus_ei += sum(1 for e in lot if _v((e.get("uniteLegale") or {}).get("categorieJuridiqueUniteLegale")) == "1000")
+        codes_2025 += sum(1 for e in lot if naf2025.reconverti(e))
         brut += retenus
-        resumes += [resumer(e) for e in lot]       # actifs, fermés et entrepreneurs individuels : comptages seulement
+        resumes += [resumer(e, connus) for e in lot]       # actifs, fermés et entrepreneurs individuels : comptages seulement
         log(f"   {nom:<35} {len(retenus):>6} établissements retenus")
+    if codes_2025:
+        log(f"   {codes_2025} établissements codés en NAF 2025, reconvertis en NAF rév. 2")
     df = pd.DataFrame(brut).drop_duplicates("siret")
     if df.empty:
         raise SystemExit("Aucun établissement récupéré, collecte interrompue.")
 
-    fichier = DATA / "etablissements.csv"
-    ancien = pd.read_csv(fichier, dtype=str, keep_default_na=False) if fichier.exists() else None
     if ancien is not None and len(df) < SEUIL_BAISSE * len(ancien) and not forcer:
         raise SystemExit(f"Seulement {len(df)} établissements contre {len(ancien)} la veille : "
                          "collecte jugée incomplète, données conservées. (FORCER=1 pour passer outre.)")
+    probleme = controler_activites(df, resumes)
+    if probleme and not forcer:
+        raise SystemExit(f"{probleme} : données conservées. (FORCER=1 pour passer outre.)")
 
     log("3. Localisation")
     df = localiser(df, gj, DATA)
@@ -392,6 +414,7 @@ def main():
     meta = {
         "date_maj": maintenant.isoformat(timespec="minutes"), "epci": EPCI, "nb_communes": len(communes),
         "nb_etablissements": int(len(df)), "nb_entrepreneurs_individuels_exclus": int(exclus_ei),
+        "nb_naf_2025_reconvertis": codes_2025,
         "localisation": {k: int(v) for k, v in df["localisation"].value_counts().items()},
         "precision": {(k or "Non localisé"): int(v) for k, v in df["precision"].value_counts().items()},
         "duree_secondes": round(time.time() - debut), "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
