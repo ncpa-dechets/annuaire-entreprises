@@ -25,6 +25,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+import naf2025
 from referentiels import PROXIMITE, TRANCHES, section_de_division, type_structure
 
 FAMILLE_EI = "Entrepreneur individuel"
@@ -46,8 +47,9 @@ def periode_courante(e):
     return next((x for x in periodes if not x.get("dateFin")), periodes[0])
 
 
-def resumer(e):
-    """Réduit un établissement de l'API SIRENE aux quelques champs utiles aux comptages."""
+def resumer(e, connus=None):
+    """Réduit un établissement de l'API SIRENE aux quelques champs utiles aux comptages.
+    connus : {siret: code NAF rév. 2 publié la veille} (voir naf2025.py)."""
     ul = e.get("uniteLegale") or {}
     periodes = e.get("periodesEtablissement") or [{}]
     p = periode_courante(e)
@@ -56,8 +58,7 @@ def resumer(e):
     # Activité : celle de la période en cours, sinon la dernière connue (établissement fermé)
     naf, nomenc = "", ""
     for x in [p] + list(periodes):
-        naf = _v(x.get("activitePrincipaleEtablissement"))
-        nomenc = _v(x.get("nomenclatureActivitePrincipaleEtablissement"))
+        naf, nomenc = naf2025.activite(x, periodes, (connus or {}).get(_v(e.get("siret")), ""))
         if naf:
             break
     section = section_de_division(naf[:2]) if naf and nomenc == "NAFRev2" else "Z"

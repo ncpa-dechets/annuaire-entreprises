@@ -76,8 +76,23 @@ def _court(t, n=300):
     return t if len(t) <= n else t[:n - 1].rstrip() + "…"
 
 
-def evenement_procedure(nature):
-    """Catégorie d'un jugement de procédure collective, d'après sa nature."""
+# Décision énoncée au début du complément d'un « Autre jugement… ». Seul le début compte : la suite cite
+# souvent d'autres décisions (« Dépôt de l'état des créances - Prononce la liquidation… »).
+_JUGEMENT = r"^(?:jugement\s+)?"
+DECISIONS = [
+    (re.compile(_JUGEMENT + r"(?:prononçant la cl[ôo]ture|cl[ôo]tur(?:e|ant)\b)", re.I), CLOTURE),
+    (re.compile(_JUGEMENT + r"prononçant la résolution du plan et prononçant la liquidation", re.I), LIQUIDATION),
+    (re.compile(_JUGEMENT + r"(?:ouvre|ouvrant|prononce|prononçant)\s+(?:l'ouverture de\s+)?(?:les opérations de\s+)?"
+                r"(?:la |une )?(?:procédure de )?liquidation", re.I), LIQUIDATION),
+    (re.compile(_JUGEMENT + r"(?:ouvre|ouvrant|prononce|prononçant)\s+(?:l'ouverture de\s+)?(?:la |une |le )?"
+                r"(?:procédure de )?(?:redressement|sauvegarde)", re.I), OUVERTURE),
+    (re.compile(_JUGEMENT + r"(?:arrête|arrêtant|adopte|adoptant)\s+(?:le|un) plan de (?:redressement|sauvegarde)", re.I), PLAN),
+]
+
+
+def evenement_procedure(nature, complement=""):
+    """Catégorie d'un jugement de procédure collective, d'après sa nature ; quand celle-ci ne dit rien
+    (« Autre jugement et ordonnance », « Autre jugement prononçant »), d'après le début du complément."""
     n = nature.lower()
     if "créance" in n or "creance" in n or "état des" in n:
         return SUIVI                         # « Liste des créances nées après le jugement d'ouverture… »
@@ -89,7 +104,22 @@ def evenement_procedure(nature):
         return OUVERTURE
     if "plan" in n:
         return PLAN
+    if n.startswith("autre jugement"):
+        debut = " ".join(complement.replace("’", "'").split())
+        return next((evt for motif, evt in DECISIONS if motif.match(debut)), SUIVI)
     return SUIVI
+
+
+_DETAIL_AUTRE = re.compile(r"^(Autre jugement[^.]*?)(?: du \d{2}/\d{2}/\d{4})?\. (.*)$", re.S)
+
+
+def reclasser(t):
+    """Reprend le classement des « Autre jugement… » déjà enregistrés en simple suivi, d'après leur détail
+    (les annonces de plus de RECOUVREMENT jours ne sont pas redemandées au BODACC)."""
+    def evenement(famille, evt, detail):
+        m = _DETAIL_AUTRE.match(detail) if famille == "collective" and evt == SUIVI else None
+        return evenement_procedure(m[1], m[2]) if m else evt
+    return t.assign(evenement=[evenement(*x) for x in zip(t["famille"], t["evenement"], t["detail"])])
 
 
 def id_precedent(r):
@@ -127,11 +157,12 @@ def lire_annonce(r):
     else:
         j = _json(r.get("jugement"))
         nature = _texte(j.get("nature"))
-        evt = evenement_procedure(nature)
+        complement = _texte(j.get("complementJugement"))
+        evt = evenement_procedure(nature, complement)
         date_j = str(j.get("date") or "")[:10]
         detail = nature + (f" du {'/'.join(reversed(date_j.split('-')))}" if date_j else "")
-        if j.get("complementJugement"):
-            detail += ". " + _texte(j["complementJugement"])
+        if complement:
+            detail += ". " + complement
 
     return {
         "id": r.get("id", ""), "date": str(r.get("dateparution", ""))[:10], "famille": fam, "evenement": evt,
@@ -241,6 +272,7 @@ def collecter_bodacc(gj, etablissements, data, jours_historique=730):
     fichier = data / "bodacc.csv"
     ancien = pd.read_csv(fichier, dtype=str, keep_default_na=False).reindex(columns=COLONNES, fill_value="") \
         if fichier.exists() else pd.DataFrame(columns=COLONNES)
+    ancien = reclasser(ancien)
     aujourd_hui = datetime.date.today()
     depuis = (datetime.date.fromisoformat(ancien["date"].max()) - datetime.timedelta(days=RECOUVREMENT)) \
         if len(ancien) else aujourd_hui - datetime.timedelta(days=PREMIER_PASSAGE)

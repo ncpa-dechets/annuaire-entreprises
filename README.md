@@ -136,6 +136,12 @@ Les créations et fermetures par année viennent des dates SIRENE, fermés compr
 `python statistiques.py` recalcule une version provisoire à partir de l'annuaire déjà collecté,
 sans clé SIRENE (sans entrepreneurs individuels ni fermetures) ; la collecte nocturne la remplace.
 
+**NAF 2025.** Depuis janvier 2027, SIRENE code l'activité en NAF 2025. En attendant la migration du site,
+`naf2025.py` ramène chaque code à la NAF rév. 2 : d'abord le code publié la veille, sinon l'historique
+de l'établissement, sinon le code le plus probable de `correspondance_naf2025.csv` (table de l'Insee,
+classée d'après le double codage observé sur le territoire en décembre 2026). La collecte s'arrête sans
+rien écrire si plus de 2 % des établissements actifs n'ont plus d'activité reconnue ; `FORCER=1` passe outre.
+
 L'emploi (`urssaf.py`) vient de l'open data de l'Urssaf, sans clé : effectifs salariés du secteur
 privé au 31 décembre, hors fonction publique, agriculture et non-salariés. Le jeu n'étant mis à
 jour qu'une fois par an, il n'est retéléchargé que tous les 30 jours (`python urssaf.py` à la main,
