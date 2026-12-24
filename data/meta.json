@@ -1,27 +1,27 @@
 {
- "date_maj": "2026-12-23T12:28+01:00",
+ "date_maj": "2026-12-24T12:28+01:00",
  "epci": "200065563",
  "nb_communes": 38,
- "nb_etablissements": 5023,
- "nb_entrepreneurs_individuels_exclus": 11308,
+ "nb_etablissements": 5022,
+ "nb_entrepreneurs_individuels_exclus": 11310,
  "nb_naf_2025_reconvertis": 0,
  "localisation": {
   "SIRENE": 3178,
   "Géocodage IGN": 887,
-  "Annuaire des entreprises": 624,
+  "Annuaire des entreprises": 623,
   "Non localisé": 334
  },
  "precision": {
   "Numéro": 3316,
-  "Rue ou lieu-dit": 769,
+  "Rue ou lieu-dit": 768,
   "Lieu nommé": 604,
   "Non localisé": 334
  },
- "duree_secondes": 243,
+ "duree_secondes": 252,
  "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
  "bodacc": {
-  "date_max": "2026-12-22",
-  "nb_annonces": 1208,
+  "date_max": "2026-12-24",
+  "nb_annonces": 1209,
   "par_evenement": {
    "Création": 502,
    "Radiation": 408,
@@ -31,7 +31,7 @@
    "Suivi de procédure": 45,
    "Liquidation judiciaire": 44,
    "Ouverture de sauvegarde ou de redressement": 26,
-   "Plan de redressement ou de sauvegarde": 11
+   "Plan de redressement ou de sauvegarde": 12
   }
  },
  "urssaf": {
@@ -53,14 +53,15 @@
    ]
   },
   "bonne_boite": {
-   "date": "2026-12-23",
-   "interroges": 5023,
-   "renseignes": 153,
+   "date": "2026-12-24",
+   "interroges": 5022,
+   "renseignes": 152,
    "fort_potentiel": 62
   },
   "marche_travail": {
-   "date": "2026-12-17",
-   "etape": "decouverte"
+   "date": "2026-12-24",
+   "etape": "decouverte",
+   "erreurs": 0
   }
  },
  "agriculture": {
