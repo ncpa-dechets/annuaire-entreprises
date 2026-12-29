@@ -1,23 +1,23 @@
 {
- "date_maj": "2026-12-28T14:02+01:00",
+ "date_maj": "2026-12-29T13:28+01:00",
  "epci": "200065563",
  "nb_communes": 38,
- "nb_etablissements": 5022,
- "nb_entrepreneurs_individuels_exclus": 11311,
+ "nb_etablissements": 5024,
+ "nb_entrepreneurs_individuels_exclus": 11312,
  "nb_naf_2025_reconvertis": 0,
  "localisation": {
-  "SIRENE": 3178,
+  "SIRENE": 3180,
   "Géocodage IGN": 887,
   "Annuaire des entreprises": 623,
   "Non localisé": 334
  },
  "precision": {
-  "Numéro": 3316,
+  "Numéro": 3318,
   "Rue ou lieu-dit": 768,
   "Lieu nommé": 604,
   "Non localisé": 334
  },
- "duree_secondes": 184,
+ "duree_secondes": 243,
  "source": "Insee, répertoire SIRENE (API Sirene 3.11)",
  "bodacc": {
   "date_max": "2026-12-28",
@@ -53,8 +53,8 @@
    ]
   },
   "bonne_boite": {
-   "date": "2026-12-25",
-   "interroges": 5022,
+   "date": "2026-12-29",
+   "interroges": 5024,
    "renseignes": 152,
    "fort_potentiel": 62
   },
