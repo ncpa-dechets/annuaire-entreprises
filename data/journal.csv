@@ -117,3 +117,6 @@ date,evenement,siret,nom,commune,code_commune,naf_libelle,section,tranche_libell
 2026-12-25,Établissement sorti,50791929800046,ABSILIA,Dives-sur-Mer,14225,Formation continue d'adultes,P,Non renseigné,Société commerciale,
 2026-12-29,Nouvel établissement,13474845800012,LE MER VEILLEUX,Cabourg,14117,Location de logements,L,Non renseigné,Autre structure privée,
 2026-12-29,Nouvel établissement,81761468800049,ARROSAGE CONCEPT,Dozulé,14229,Services d'aménagement paysager,N,Non renseigné,Société commerciale,
+2026-12-30,Nouvel établissement,13478492500015,LA SARDINE BAVARDE,Cabourg,14117,Hébergement touristique et autre hébergement de courte durée,I,Non renseigné,Autre structure privée,
+2026-12-30,Établissement sorti,53014590300015,SCI DU HARAS,Varaville,14724,Élevage de chevaux et d'autres équidés,A,0 salarié,Société civile (hors SCI),
+2026-12-30,Établissement sorti,79350423400022,ALVISIO,Dives-sur-Mer,14225,Location de terrains et d'autres biens immobiliers,L,Non renseigné,Société civile (hors SCI),
