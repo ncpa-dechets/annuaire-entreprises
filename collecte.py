@@ -44,11 +44,14 @@ from agriculture import collecter_agriculture
 from france_travail import collecter_bmo, collecter_offres
 from la_bonne_boite import collecter_bonne_boite
 from marche_travail import collecter_marche_travail
-from statistiques import calculer, communes_du_geojson, ecrire as ecrire_stats, periode_courante, resumer
+from statistiques import FAMILLE_EI, calculer, communes_du_geojson, ecrire as ecrire_stats, periode_courante, resumer
 from referentiels import appliquer_corrections, DIVISIONS, SECTIONS, TRANCHES, TYPES_VOIE, section_de_division, type_structure
 
 EPCI = os.environ.get("EPCI_SIREN", "200065563")  # Normandie-Cabourg-Pays d'Auge
 DATA = Path(__file__).resolve().parent / "data"
+# Codes NAF des entrepreneurs individuels. Hors de data/ et ignoré par git, car le dépôt est public :
+# le cache de GitHub Actions le conserve d'une nuit à l'autre (voir maj_quotidienne.yml).
+MEMOIRE_EI = DATA.parent / "memoire" / "codes_naf_ei.csv"
 API_SIRENE = "https://api.insee.fr/api-sirene/3.11/siret"
 API_GEO = "https://geo.api.gouv.fr/communes"
 URL_NAF = "https://www.insee.fr/fr/statistiques/fichier/2120875/naf2008_liste_n5.xls"
@@ -301,6 +304,34 @@ def controler_activites(df, resumes):
 
 
 # ---------------------------------------------------------------------------
+# Codes NAF rév. 2 connus (voir naf2025.py)
+# ---------------------------------------------------------------------------
+def lire_memoire(fichier):
+    """{siret: code NAF rév. 2} des entrepreneurs individuels à la dernière collecte, vide si le fichier manque."""
+    if not fichier.exists():
+        return {}
+    d = pd.read_csv(fichier, dtype=str, keep_default_na=False)
+    return dict(zip(d["siret"], d["naf"]))
+
+
+def ecrire_memoire(fichier, resumes):
+    """Mémorise le code des entrepreneurs individuels actifs (ni nom ni adresse) et renvoie leur nombre."""
+    codes = {r["siret"]: r["naf"] for r in resumes if r["actif"] and r["famille"] == FAMILLE_EI and r["naf"]}
+    fichier.parent.mkdir(exist_ok=True)
+    pd.DataFrame(sorted(codes.items()), columns=["siret", "naf"]).to_csv(fichier, index=False, lineterminator="\n")
+    return len(codes)
+
+
+def codes_connus(ancien, memoire):
+    """{siret: code NAF rév. 2 de la veille} : annuaire publié, complété par la mémoire des entrepreneurs individuels."""
+    connus = dict(memoire)
+    if ancien is not None:
+        connus.update((s, n) for s, n, nom in zip(ancien["siret"], ancien["naf"], ancien["nomenclature_naf"])
+                      if nom == naf2025.REV2)
+    return connus
+
+
+# ---------------------------------------------------------------------------
 # Programme principal
 # ---------------------------------------------------------------------------
 def main():
@@ -320,8 +351,9 @@ def main():
     naf_lib = libelles_naf()
     fichier = DATA / "etablissements.csv"
     ancien = pd.read_csv(fichier, dtype=str, keep_default_na=False) if fichier.exists() else None
-    connus = {} if ancien is None else {s: n for s, n, nom in zip(ancien["siret"], ancien["naf"], ancien["nomenclature_naf"])
-                                        if nom == naf2025.REV2}
+    memoire = lire_memoire(MEMOIRE_EI)
+    log(f"   {len(memoire)} codes d'entrepreneurs individuels en mémoire")
+    connus = codes_connus(ancien, memoire)
     api = Sirene(cle)
     brut, exclus_ei, resumes, codes_2025 = [], 0, [], 0
     for code, nom in communes:
@@ -334,6 +366,8 @@ def main():
         log(f"   {nom:<35} {len(retenus):>6} établissements retenus")
     if codes_2025:
         log(f"   {codes_2025} établissements codés en NAF 2025, reconvertis en NAF rév. 2")
+        if not memoire:
+            log("   ⚠ aucun code d'entrepreneur individuel en mémoire : leurs codes viennent de l'historique ou de la table")
     df = pd.DataFrame(brut).drop_duplicates("siret")
     if df.empty:
         raise SystemExit("Aucun établissement récupéré, collecte interrompue.")
@@ -366,6 +400,8 @@ def main():
     ecrire_stats(stats, DATA)
     log(f"   statistiques : {sum(r[3] for r in stats['stock'])} établissements actifs, entrepreneurs individuels compris")
     mettre_a_jour_journal(ancien, df.astype(str), jour)
+    memorises = ecrire_memoire(MEMOIRE_EI, resumes)
+    log(f"   {memorises} codes d'entrepreneurs individuels mémorisés")
 
     log("5. Annonces du BODACC")
     # Une panne du BODACC ne doit pas empêcher la mise à jour de l'annuaire : on garde alors le fichier de la veille.
@@ -415,6 +451,7 @@ def main():
         "date_maj": maintenant.isoformat(timespec="minutes"), "epci": EPCI, "nb_communes": len(communes),
         "nb_etablissements": int(len(df)), "nb_entrepreneurs_individuels_exclus": int(exclus_ei),
         "nb_naf_2025_reconvertis": codes_2025,
+        "memoire_naf_ei": {"relus": len(memoire), "memorises": memorises},
         "localisation": {k: int(v) for k, v in df["localisation"].value_counts().items()},
         "precision": {(k or "Non localisé"): int(v) for k, v in df["precision"].value_counts().items()},
         "duree_secondes": round(time.time() - debut), "source": "Insee, répertoire SIRENE (API Sirene 3.11)",

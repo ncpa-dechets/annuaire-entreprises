@@ -7,7 +7,7 @@ Depuis janvier 2027, l'API SIRENE donne l'activité des établissements actifs e
 en attendant sa migration, chaque code NAF 2025 est ramené à un code NAF rév. 2.
 
 Un code NAF 2025 peut correspondre à plusieurs codes NAF rév. 2. On retient, dans l'ordre :
-  1. le code publié la veille pour ce SIRET ;
+  1. le code de la veille pour ce SIRET (annuaire publié, ou mémoire des entrepreneurs individuels) ;
   2. le dernier code NAF rév. 2 de l'historique SIRENE de l'établissement ;
   3. le code le plus probable de la table.
 Les deux premiers ne servent que si la table les donne pour possibles : sinon,
