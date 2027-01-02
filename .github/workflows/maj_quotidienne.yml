@@ -33,6 +33,15 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements-collecte.txt
 
+      # Codes NAF des entrepreneurs individuels relevés la veille, utiles à la conversion NAF 2025.
+      # Un cache ne se modifie pas : chaque exécution en enregistre un nouveau (si elle réussit) et relit le plus récent.
+      - name: Retrouver les codes NAF des entrepreneurs individuels
+        uses: actions/cache@v4
+        with:
+          path: memoire
+          key: memoire-naf-ei-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: memoire-naf-ei-
+
       - name: Collecter les établissements
         env:
           INSEE_API_KEY: ${{ secrets.INSEE_API_KEY }}

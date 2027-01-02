@@ -141,6 +141,9 @@ sans clé SIRENE (sans entrepreneurs individuels ni fermetures) ; la collecte no
 de l'établissement, sinon le code le plus probable de `correspondance_naf2025.csv` (table de l'Insee,
 classée d'après le double codage observé sur le territoire en décembre 2026). La collecte s'arrête sans
 rien écrire si plus de 2 % des établissements actifs n'ont plus d'activité reconnue ; `FORCER=1` passe outre.
+Les entrepreneurs individuels n'étant pas dans l'annuaire, leur code de la veille est gardé à part, sans nom ni
+adresse, dans `memoire/codes_naf_ei.csv` : ce fichier n'est pas dans le dépôt (public), c'est le cache de GitHub
+Actions qui le conserve. `memoire_naf_ei` dans `data/meta.json` indique combien de codes ont été relus et mémorisés.
 
 L'emploi (`urssaf.py`) vient de l'open data de l'Urssaf, sans clé : effectifs salariés du secteur
 privé au 31 décembre, hors fonction publique, agriculture et non-salariés. Le jeu n'étant mis à
